@@ -35,6 +35,8 @@ import type { WorkContract } from '../types.js';
 // Test Configuration
 // ============================================================================
 
+const SHOULD_SKIP = true; // Skip these by default to avoid the API cost
+
 /** Session completion timeout (2 minutes for slow agent startup) */
 const SESSION_TIMEOUT_MS = 120_000;
 
@@ -134,7 +136,7 @@ interface SessionRecordWithDiff {
 // Check CLI availability before running tests
 const claudeAvailable = isCliAvailable('claude');
 
-describe.skipIf(!claudeAvailable)('Claude Code E2E', () => {
+describe.skipIf(!claudeAvailable || SHOULD_SKIP)('Claude Code E2E', () => {
   let tempDir: string;
   let testRepo: TestRepo;
   let appInstance: AppInstance;

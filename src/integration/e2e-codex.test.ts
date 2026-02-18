@@ -47,6 +47,10 @@ import type { WorkContract } from '../types.js';
  * With real API calls, this can take 60-120+ seconds depending on API load.
  * We use 3 minutes to provide headroom for slow API responses.
  */
+
+const SHOULD_SKIP = true; // Skip these by default to avoid the API cost
+
+
 const SESSION_TIMEOUT_MS = 180_000;
 
 /** Polling interval for session status */
@@ -147,7 +151,7 @@ interface SessionRecordWithDiff {
 // Check CLI availability before running tests
 const codexAvailable = isCliAvailable('codex');
 
-describe.skipIf(!codexAvailable)('Codex E2E', () => {
+describe.skipIf(!codexAvailable  || SHOULD_SKIP)('Codex E2E', () => {
   let tempDir: string;
   let testRepo: TestRepo;
   let appInstance: AppInstance;

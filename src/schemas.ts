@@ -38,6 +38,7 @@ export const WorkStatusSchema = z.enum([
 export const AgentTypeSchema = z.enum([
   'claude-code',
   'codex',
+  'mock'
 ]) satisfies z.ZodType<AgentType>;
 
 /**

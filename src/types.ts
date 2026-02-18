@@ -63,7 +63,7 @@ export type WorkStatus =
  * Type of agent runtime to use for task execution.
  * Extensible for future agent integrations.
  */
-export type AgentType = 'claude-code' | 'codex';
+export type AgentType = 'claude-code' | 'codex' | 'mock';
 
 /**
  * Classification of work being requested.

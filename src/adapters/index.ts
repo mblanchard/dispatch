@@ -44,6 +44,18 @@ export {
   resetCodexAdapter,
 } from './CodexAdapter.js';
 
+// Mock adapter (for testing)
+export {
+  MockAdapter,
+  getMockAdapter,
+  resetMockAdapter,
+} from './MockAdapter.js';
+
+export type {
+  MockBehavior,
+  MockAdapterConfig,
+} from './MockAdapter.js';
+
 // Validation utilities
 export {
   CapabilityError,

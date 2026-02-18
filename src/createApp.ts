@@ -34,6 +34,7 @@ import type { SessionCompletionEvent } from './session-types.js';
 import type { ShutdownServiceOptions } from './services/ShutdownService.js';
 import { wireSessionMetrics, wireAgentEventMetrics } from './services/metricsWiring.js';
 import { createLogger } from './logging/index.js';
+import { MockAdapter } from './adapters/MockAdapter.js';
 
 const log = createLogger('App');
 
@@ -164,8 +165,10 @@ export function createApp(options: CreateAppOptions): AppInstance {
   } else {
     const claudeAdapter = new ClaudeCodeAdapter(config.claude_path);
     const codexAdapter = new CodexAdapter(config.codex_path);
+    const mockAdapter = new MockAdapter();
     adapterRegistry.register(claudeAdapter);
     adapterRegistry.register(codexAdapter);
+    adapterRegistry.register(mockAdapter);
   }
 
   // WorkQueueService uses the registry for adapter lookup based on agent_type
