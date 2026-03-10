@@ -14,7 +14,7 @@
  *
  * Completed Tasks:
  * - P03_T01: Documented Codex CLI command signature in CodexAdapter.ts header
- * - P03_T02: Fixed buildArgs() to use ['exec', '--full-auto', '--json', prompt]
+ * - P03_T02: Fixed buildArgs() to use ['exec', '--full-auto', '--json', '-']
  * - P03_T03: Fixed npm test:e2e script to use vitest filter (not glob)
  * - P03_T04: Added validation_status field to health endpoint
  * - P03_T05: This file - comprehensive validation tests
@@ -46,7 +46,7 @@ import type { WorkContract } from '../types.js';
  *   --full-auto     Enable low-friction sandboxed automatic execution
  *   --json          Print events to stdout as JSONL
  *
- * The prompt is a positional argument after all options.
+ * The prompt is provided via stdin and "-" is used as a marker argument.
  */
 const EXPECTED_CLI_SIGNATURE = {
   subcommand: 'exec',
@@ -130,12 +130,12 @@ describe('Phase 3 Validation: Codex E2E', () => {
       }
     });
 
-    it('buildArgs places prompt as last argument', () => {
+    it('buildArgs uses stdin marker as last argument', () => {
       const adapter = new TestableCodexAdapter();
       const prompt = 'Implement a sorting algorithm';
       const args = adapter.testBuildArgs(createContract(prompt));
 
-      expect(args[args.length - 1]).toBe(prompt);
+      expect(args[args.length - 1]).toBe('-');
     });
 
     it('buildArgs produces exact expected signature', () => {
@@ -143,8 +143,8 @@ describe('Phase 3 Validation: Codex E2E', () => {
       const prompt = 'Test prompt';
       const args = adapter.testBuildArgs(createContract(prompt));
 
-      // Expected: ['exec', '--full-auto', '--json', prompt]
-      expect(args).toEqual(['exec', '--full-auto', '--json', prompt]);
+      // Expected: ['exec', '--full-auto', '--json', '-']
+      expect(args).toEqual(['exec', '--full-auto', '--json', '-']);
     });
   });
 
@@ -245,7 +245,7 @@ describe('Phase 3 Validation: Codex E2E', () => {
         P03_T02: {
           title: 'Fix CodexAdapter.buildArgs() to match CLI signature',
           status: 'completed',
-          notes: "Changed from ['--quiet', '--full-auto', prompt] to ['exec', '--full-auto', '--json', prompt]",
+          notes: "Changed from ['--quiet', '--full-auto', prompt] to ['exec', '--full-auto', '--json', '-'] with prompt on stdin",
         },
         P03_T03: {
           title: 'Fix Codex E2E test for real CLI invocation',
@@ -286,7 +286,7 @@ describe('Phase 3 Validation: Codex E2E', () => {
       const codexStatus = {
         status: 'validated',
         cliVersion: 'v0.101.0+',
-        buildArgsSignature: "['exec', '--full-auto', '--json', prompt]",
+        buildArgsSignature: "['exec', '--full-auto', '--json', '-']",
         e2eTestsPassing: true,
         healthEndpointReporting: true,
       };
